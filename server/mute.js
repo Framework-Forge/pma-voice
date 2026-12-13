@@ -1,8 +1,9 @@
 const mutedPlayers = new Map();
 // muteply is a toggle; a cancelled timer must never survive a subsequent mute.
-RegisterCommand('muteply', (source, args) => {
-    const player = Number(args[0]);
-    const duration = args[1] === undefined ? 900 : Number(args[1]);
+on('pma-voice:internal:muteCommand', (source, player, duration) => {
+    if (GetInvokingResource() !== GetCurrentResourceName()) return;
+    player = Number(player);
+    duration = Number(duration);
     const voice = exports[GetCurrentResourceName()];
     if (!Number.isInteger(player) || player <= 0 || !Number.isInteger(duration)
         || duration < 1 || duration > 86400 || !voice.isValidPlayer(player)) return;
@@ -27,7 +28,7 @@ RegisterCommand('muteply', (source, args) => {
         voice.SetVoiceState(player, 'muted', false);
     }, duration * 1000);
     mutedPlayers.set(player, entry);
-}, true);
+});
 
 on('playerDropped', () => {
     const player = Number(global.source);

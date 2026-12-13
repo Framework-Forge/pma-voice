@@ -158,10 +158,6 @@ local lastRadioStatus = false
 local voiceState = "proximity"
 PMAUsesProximityVoice = true
 CreateThread(function()
-	TriggerEvent('chat:addSuggestion', '/muteply', 'Mutes the player with the specified id', {
-		{ name = "player id", help = "the player to toggle mute" },
-		{ name = "duration",  help = "(opt) the duration the mute in seconds (default: 900)" }
-	})
 	while true do
 		-- wait for mumble to reconnect
 		while not MumbleIsConnected() or not isInitialized do

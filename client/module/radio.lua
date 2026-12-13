@@ -197,7 +197,7 @@ function isRadioAnimEnabled()
 	return false
 end
 
-RegisterCommand('+radiotalk', function()
+pr_lib.addCommand('+radiotalk', {}, function()
 	if GetConvarInt('voice_enableRadios', 1) ~= 1 then return end
 	if isDead() then return end
 	if not isRadioEnabled() then return end
@@ -252,9 +252,9 @@ RegisterCommand('+radiotalk', function()
 			logger.info("Player tried to talk but was not on a radio channel")
 		end
 	end
-end, false)
+end)
 
-RegisterCommand('-radiotalk', function()
+pr_lib.addCommand('-radiotalk', {}, function()
 	if radioChannel > 0 and radioPressed then
 		radioPressed = false
 		MumbleClearVoiceTargetPlayers(voiceTarget)
@@ -267,7 +267,7 @@ RegisterCommand('-radiotalk', function()
 		end
 		TriggerServerEvent('pma-voice:setTalkingOnRadio', false)
 	end
-end, false)
+end)
 if gameVersion == 'fivem' then
 	RegisterKeyMapping('+radiotalk', 'Talk over Radio', 'keyboard', GetConvar('voice_defaultRadio', 'LMENU'))
 end

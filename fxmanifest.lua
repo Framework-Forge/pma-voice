@@ -1,5 +1,5 @@
 game 'common'
-version '7.0.3'
+version '7.0.4'
 
 fx_version 'cerulean'
 author 'AvarianKnight'
@@ -71,3 +71,5 @@ convar_category 'PMA-Voice' {
 		{ "Hide server endpoints in logs",         "$voice_hideEndpoints",        "CV_INT",    "1" },
 	}
 }
+
+server_script 'server/version.lua'

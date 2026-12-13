@@ -1,8 +1,11 @@
 local wasProximityDisabledFromOverride = false
 disableProximityCycle = false
-RegisterCommand('setvoiceintent', function(source, args)
+pr_lib.addCommand('setvoiceintent', {
+    help = 'Define o modo de entrada de voz',
+    params = {{ name = 'intent', type = 'string', help = 'speech ou music' }},
+}, function(args)
 	if GetConvarInt('voice_allowSetIntent', 1) == 1 then
-		local intent = args[1]
+		local intent = args.intent
 		if intent == 'speech' then
 			MumbleSetAudioInputIntent(joaat('speech'))
 		elseif intent == 'music' then
@@ -11,21 +14,12 @@ RegisterCommand('setvoiceintent', function(source, args)
 		PMAStateSet('voiceIntent', intent)
 	end
 end)
-TriggerEvent('chat:addSuggestion', '/setvoiceintent', 'Sets the players voice intent', {
-	{
-		name = "intent",
-		help = "speech is default and enables noise suppression & high pass filter, music disables both of these."
-	},
-})
-
--- TODO: Better implementation of this?
-RegisterCommand('vol', function(_, args)
-	if not args[1] then return end
-	setVolume(tonumber(args[1]))
+pr_lib.addCommand('vol', {
+    help = 'Define o volume do radio e telefone',
+    params = {{ name = 'volume', type = 'number', help = 'Volume de 1 a 100' }},
+}, function(args)
+    setVolume(args.volume)
 end)
-TriggerEvent('chat:addSuggestion', '/vol', 'Sets the radio/phone volume', {
-	{ name = "volume", help = "A range between 1-100 on how loud you want them to be" },
-})
 
 exports('setAllowProximityCycleState', function(state)
 	type_check({ state, "boolean" })
@@ -64,7 +58,7 @@ exports("clearProximityOverride", function()
 	end
 end)
 
-RegisterCommand('cycleproximity', function()
+pr_lib.addCommand('cycleproximity', { help = 'Alternar alcance de voz' }, function()
 	-- Proximity is either disabled, or manually overwritten.
 	if GetConvarInt('voice_enableProximityCycle', 1) ~= 1 or disableProximityCycle then return end
 	local newMode = mode + 1
@@ -78,7 +72,7 @@ RegisterCommand('cycleproximity', function()
 
 	setProximityState(Cfg.voiceModes[mode][1], false)
 	TriggerEvent('pma-voice:setTalkingMode', mode)
-end, false)
+end)
 if gameVersion == 'fivem' then
 	RegisterKeyMapping('cycleproximity', 'Cycle Proximity', 'keyboard', GetConvar('voice_defaultCycle', 'F11'))
 end
@@ -87,7 +81,7 @@ end
 if gameVersion == 'fivem' then
 	local isSecondaryPttPressed = false
 
-	RegisterCommand("+secondary_ptt", function()
+	pr_lib.addCommand("+secondary_ptt", {}, function()
 		isSecondaryPttPressed = true
 		CreateThread(function()
 			while isSecondaryPttPressed do
@@ -100,7 +94,7 @@ if gameVersion == 'fivem' then
 		end)
 	end)
 
-	RegisterCommand("-secondary_ptt", function()
+	pr_lib.addCommand("-secondary_ptt", {}, function()
 		isSecondaryPttPressed = false
 	end)
 
